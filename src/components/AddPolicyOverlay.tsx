@@ -36,7 +36,7 @@ const AddPolicyOverlay: React.FC<Props> = ({ clientId, vehicles, onClose, onPoli
       formData.append('clientId', clientId);
       formData.append('category', 'Policies');
 
-      const uploadRes = await fetch('http://localhost:5002/api/documents/upload', {
+      const uploadRes = await fetch('http://localhost:5173/api/documents/upload', {
         method: 'POST',
         body: formData,
       });
@@ -55,7 +55,7 @@ const AddPolicyOverlay: React.FC<Props> = ({ clientId, vehicles, onClose, onPoli
         documentUrl: uploadedDoc.url,
       };
 
-      const policyRes = await fetch('http://localhost:5002/api/policies', {
+      const policyRes = await fetch('http://localhost:5173/api/policies', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(policyData),

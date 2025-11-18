@@ -17,7 +17,7 @@ const Claims = () => {
   const [claims, setClaims] = useState<Claim[]>([]);
 
   useEffect(() => {
-    fetch('http://localhost:5002/api/claims')
+    fetch('http://localhost:5173/api/claims')
       .then((res) => res.json())
       .then((data) => setClaims(data))
       .catch((err) => console.error('Failed to fetch claims:', err));

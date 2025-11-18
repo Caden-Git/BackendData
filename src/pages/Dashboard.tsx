@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useAuthenticator } from '@aws-amplify/ui-react';
 import Sidebar from '../components/Sidebar';
 import { FaFileAlt, FaCheckCircle, FaHourglassHalf } from 'react-icons/fa';
 import {
@@ -29,6 +30,10 @@ const dummyAmountData = [
 
 const Dashboard = () => {
   const [showOverlay, setShowOverlay] = useState(false);
+  const { user } = useAuthenticator();
+  
+  // Get user's email or username for display
+  const userName = user?.signInDetails?.loginId || user?.username || 'User';
 
   return (
     <div className="flex font-lato relative">
@@ -38,7 +43,7 @@ const Dashboard = () => {
           <div>
             <h2 className="text-3xl font-bold text-black">Insurance Claims Dashboard</h2>
             <p className="mt-2 text-lg text-black">
-              Welcome back, <strong>*Name*</strong>. Here is a summary of your active claims.
+              Welcome back, <strong>{userName}</strong>. Here is a summary of your active claims.
             </p>
           </div>
           <button

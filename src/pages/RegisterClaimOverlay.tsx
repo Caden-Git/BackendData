@@ -15,7 +15,7 @@ const RegisterClaimOverlay: React.FC<Props> = ({ onClose }) => {
   useEffect(() => {
     const fetchClients = async () => {
       try {
-        const res = await axios.get('http://localhost:5002/api/clients');
+        const res = await axios.get('http://localhost:5173/api/clients');
         setClients(res.data);
       } catch (err) {
         console.error('Failed to fetch clients', err);
@@ -43,7 +43,7 @@ const RegisterClaimOverlay: React.FC<Props> = ({ onClose }) => {
         claimStatus: 'Pending', // force status to be Pending
       };
   
-      await axios.post('http://localhost:5002/api/claims', claimPayload);
+      await axios.post('http://localhost:5173/api/claims', claimPayload);
       alert('Claim submitted successfully!');
       onClose();
     } catch (error) {

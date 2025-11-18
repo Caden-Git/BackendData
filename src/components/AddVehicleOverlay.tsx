@@ -68,7 +68,7 @@ const AddVehicleOverlay: React.FC<Props> = ({ onClose, clientId, onVehicleAdded 
   const handleSave = async () => {
     const payload = { ...transformToDbKeys(), clientId };
     try {
-      const response = await fetch('http://localhost:5002/api/vehicles', {
+      const response = await fetch('http://localhost:5173/api/vehicles', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -85,7 +85,7 @@ const AddVehicleOverlay: React.FC<Props> = ({ onClose, clientId, onVehicleAdded 
   const handleNext = async () => {
     const payload = { ...transformToDbKeys(), clientId };
     try {
-      const response = await fetch('http://localhost:5002/api/vehicles', {
+      const response = await fetch('http://localhost:5173/api/vehicles', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),

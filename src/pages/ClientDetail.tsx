@@ -52,19 +52,19 @@ const [editVehicleForm, setEditVehicleForm] = useState<any>(null);
   };
 
   useEffect(() => {
-    fetch(`http://localhost:5002/api/clients/${id}`)
+    fetch(`http://localhost:5173/api/clients/${id}`)
       .then((res) => res.json())
       .then((data) => setClient(data));
 
-    fetch(`http://localhost:5002/api/policies/${id}`)
+    fetch(`http://localhost:5173/api/policies/${id}`)
       .then((res) => res.json())
       .then((data) => setPolicies(data));
 
-    fetch(`http://localhost:5002/api/vehicles/client/${id}`)
+    fetch(`http://localhost:5173/api/vehicles/client/${id}`)
       .then((res) => res.json())
       .then((data) => setVehicles(data));
 
-      fetch(`http://localhost:5002/api/documents/client/${id}`)
+      fetch(`http://localhost:5173/api/documents/client/${id}`)
   .then((res) => res.json())
   .then((data) => setDocuments(data))
   .catch((err) => console.error('Failed to fetch documents:', err));
@@ -94,7 +94,7 @@ const getLossRatioColor = (ratio: number) => {
   // };
 
   // const _handleSavePolicy = async () => {
-  //   const response = await fetch('http://localhost:5002/api/policies', {
+  //   const response = await fetch('http://localhost:5173/api/policies', {
   //     method: 'POST',
   //     headers: { 'Content-Type': 'application/json' },
   //     body: JSON.stringify({ ...policyForm, clientId: id }),
@@ -121,7 +121,7 @@ const getLossRatioColor = (ratio: number) => {
     if (!confirmed) return;
 
     try {
-      await fetch(`http://localhost:5002/api/vehicles/${vehicleId}`, {
+      await fetch(`http://localhost:5173/api/vehicles/${vehicleId}`, {
         method: 'DELETE',
       });
       setVehicles(prev => prev.filter(v => v._id !== vehicleId));
@@ -222,7 +222,7 @@ const getLossRatioColor = (ratio: number) => {
                   });
 
                   try {
-                    const response = await fetch('http://localhost:5002/api/vehicles/bulk', {
+                    const response = await fetch('http://localhost:5173/api/vehicles/bulk', {
                       method: 'POST',
                       headers: { 'Content-Type': 'application/json' },
                       body: JSON.stringify(vehiclesToUpload),
@@ -329,7 +329,7 @@ const getLossRatioColor = (ratio: number) => {
     <button
       onClick={async () => {
         try {
-          const response = await fetch(`http://localhost:5002/api/vehicles/${selectedVehicle._id}`, {
+          const response = await fetch(`http://localhost:5173/api/vehicles/${selectedVehicle._id}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(editVehicleForm),
@@ -388,7 +388,7 @@ const getLossRatioColor = (ratio: number) => {
               <div className="flex gap-2 items-center">
                 {p.documentUrl && (
                   <a
-                    href={`http://localhost:5002${p.documentUrl}`}
+                    href={`http://localhost:5173${p.documentUrl}`}
                     download
                     className="bg-green-600 text-white px-3 py-1 rounded text-sm font-bold"
                   >
@@ -466,7 +466,7 @@ const getLossRatioColor = (ratio: number) => {
     </div>
     <div className="flex gap-3 mt-auto">
       <a
-        href={`http://localhost:5002${doc.url}`}
+        href={`http://localhost:5173${doc.url}`}
         target="_blank"
         rel="noopener noreferrer"
         className="bg-psgblue text-white px-4 py-1 rounded-lg text-sm font-semibold hover:bg-blue-700 transition"
@@ -474,7 +474,7 @@ const getLossRatioColor = (ratio: number) => {
         View
       </a>
       <a
-        href={`http://localhost:5002${doc.url}`}
+        href={`http://localhost:5173${doc.url}`}
         download={doc.name}
         className="bg-green-600 text-white px-4 py-1 rounded-lg text-sm font-semibold hover:bg-green-700 transition"
       >
@@ -535,7 +535,7 @@ const getLossRatioColor = (ratio: number) => {
               formData.append('category', newDocCategory);
             
               try {
-                const response = await fetch('http://localhost:5002/api/documents/upload', {
+                const response = await fetch('http://localhost:5173/api/documents/upload', {
                   method: 'POST',
                   body: formData,
                 });

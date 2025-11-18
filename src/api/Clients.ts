@@ -1,5 +1,5 @@
 export const createClient = async (clientData: any) => {
-    const response = await fetch('http://localhost:5002/api/clients', {
+    const response = await fetch('http://localhost:5173/api/clients', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

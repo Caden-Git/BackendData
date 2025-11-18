@@ -11,7 +11,7 @@ const ClaimDetail = () => {
   const [activeTab, setActiveTab] = useState(TABS[0]);
 
   useEffect(() => {
-    fetch(`http://localhost:5002/api/claims/${id}`)
+    fetch(`http://localhost:5173/api/claims/${id}`)
       .then((res) => res.json())
       .then((data) => {
         setClaim(data);
@@ -21,7 +21,7 @@ const ClaimDetail = () => {
 
   const updateClaimStatus = async (status: string) => {
     try {
-      const res = await fetch(`http://localhost:5002/api/claims/${id}`, {
+      const res = await fetch(`http://localhost:5173/api/claims/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ claimStatus: status }),

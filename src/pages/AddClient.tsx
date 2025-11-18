@@ -52,7 +52,7 @@ const AddClient = () => {
     e.preventDefault();
 
     try {
-      const response = await fetch('http://localhost:5002/api/clients', {
+      const response = await fetch('http://localhost:5173/api/clients', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

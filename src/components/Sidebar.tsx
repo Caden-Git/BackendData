@@ -1,5 +1,6 @@
 // src/components/Sidebar.tsx
 import { Link, useLocation } from 'react-router-dom';
+import { useAuthenticator } from '@aws-amplify/ui-react';
 import {
   FaTachometerAlt,
   FaClipboardList,
@@ -10,6 +11,7 @@ import {
 
 const Sidebar = () => {
   const location = useLocation();
+  const { user, signOut } = useAuthenticator();
 
   const tabs = [
     { name: 'Dashboard', icon: <FaTachometerAlt />, path: '/' },
@@ -18,6 +20,9 @@ const Sidebar = () => {
     { name: 'My Policies', icon: <FaShieldAlt />, path: '/policies' },
     { name: 'Clients', icon: <FaUserFriends />, path: '/clients' },
   ];
+
+  // Get user's email or username for display
+  const userDisplayName = user?.signInDetails?.loginId || user?.username || 'User';
 
   return (
     <div className="w-64 bg-white h-screen p-4 flex flex-col justify-between">
@@ -45,8 +50,13 @@ const Sidebar = () => {
         </ul>
       </div>
       <div className="text-sm text-black border-t pt-4">
-        <p>User Name</p>
-        <button className="text-red-600 mt-2">Log Out</button>
+        <p>{userDisplayName}</p>
+        <button 
+          onClick={signOut}
+          className="text-red-600 mt-2 hover:text-red-800 transition-colors"
+        >
+          Log Out
+        </button>
       </div>
     </div>
   );

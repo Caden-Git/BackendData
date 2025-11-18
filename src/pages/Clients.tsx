@@ -16,7 +16,7 @@ const Clients = () => {
   const [clients, setClients] = useState<Client[]>([]);
 
   useEffect(() => {
-    fetch('http://localhost:5002/api/clients')
+    fetch('http://localhost:5173/api/clients')
       .then((res) => res.json())
       .then((data) => setClients(data))
       .catch((err) => console.error('Failed to fetch clients:', err));
