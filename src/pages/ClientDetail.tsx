@@ -1,5 +1,5 @@
 // src/pages/ClientDetail.tsx
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import Sidebar from '../components/Sidebar';
 import { FaMapMarkerAlt, FaEnvelope, FaPhone, FaGlobe, FaPen } from 'react-icons/fa';
@@ -16,16 +16,16 @@ const ClientDetail = () => {
   const [selectedVehicle, setSelectedVehicle] = useState<any>(null);
   const [isEditingVehicle, setIsEditingVehicle] = useState(false);
 const [editVehicleForm, setEditVehicleForm] = useState<any>(null);
-  const [showVehicleDetails, setShowVehicleDetails] = useState(false);
+  const [_showVehicleDetails, _setShowVehicleDetails] = useState(false);
   const [policies, setPolicies] = useState<any[]>([]);
-  const [policyForm, setPolicyForm] = useState({
-    policyNumber: '',
-    insurer: '',
-    policyType: '',
-    coverType: '',
-    inceptionDate: '',
-    renewalDate: '',
-  });
+  // const [policyForm, setPolicyForm] = useState({
+  //   policyNumber: '',
+  //   insurer: '',
+  //   policyType: '',
+  //   coverType: '',
+  //   inceptionDate: '',
+  //   renewalDate: '',
+  // });
   const [documents, setDocuments] = useState<any[]>([]);
   const [showAddDoc, setShowAddDoc] = useState(false);
   const [newDocCategory, setNewDocCategory] = useState('');
@@ -87,33 +87,34 @@ const getLossRatioColor = (ratio: number) => {
   if (ratio < 0.7) return 'bg-yellow-100 text-yellow-800';
   return 'bg-red-100 text-red-800';
 };
-  const handlePolicyChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setPolicyForm(prev => ({ ...prev, [name]: value }));
-  };
+  // Unused handlers - kept for potential future use
+  // const _handlePolicyChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  //   const { name, value } = e.target;
+  //   setPolicyForm(prev => ({ ...prev, [name]: value }));
+  // };
 
-  const handleSavePolicy = async () => {
-    const response = await fetch('http://localhost:5002/api/policies', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...policyForm, clientId: id }),
-    });
-    if (response.ok) {
-      const newPolicy = await response.json();
-      setPolicies(prev => [...prev, newPolicy]);
-      setShowAddPolicy(false);
-      setPolicyForm({
-        policyNumber: '',
-        insurer: '',
-        policyType: '',
-        coverType: '',
-        inceptionDate: '',
-        renewalDate: '',
-      });
-    } else {
-      alert('Failed to save policy');
-    }
-  };
+  // const _handleSavePolicy = async () => {
+  //   const response = await fetch('http://localhost:5002/api/policies', {
+  //     method: 'POST',
+  //     headers: { 'Content-Type': 'application/json' },
+  //     body: JSON.stringify({ ...policyForm, clientId: id }),
+  //   });
+  //   if (response.ok) {
+  //     const newPolicy = await response.json();
+  //     setPolicies(prev => [...prev, newPolicy]);
+  //     setShowAddPolicy(false);
+  //     setPolicyForm({
+  //       policyNumber: '',
+  //       insurer: '',
+  //       policyType: '',
+  //       coverType: '',
+  //       inceptionDate: '',
+  //       renewalDate: '',
+  //     });
+  //   } else {
+  //     alert('Failed to save policy');
+  //   }
+  // };
 
   const handleDeleteVehicle = async (vehicleId: string) => {
     const confirmed = window.confirm('Are you sure you want to delete this vehicle?');
@@ -130,17 +131,17 @@ const getLossRatioColor = (ratio: number) => {
     }
   };
 
-  const handleCancel = () => {
-    setShowAddPolicy(false);
-    setPolicyForm({
-      policyNumber: '',
-      insurer: '',
-      policyType: '',
-      coverType: '',
-      inceptionDate: '',
-      renewalDate: '',
-    });
-  };
+  // const _handleCancel = () => {
+  //   setShowAddPolicy(false);
+  //   setPolicyForm({
+  //     policyNumber: '',
+  //     insurer: '',
+  //     policyType: '',
+  //     coverType: '',
+  //     inceptionDate: '',
+  //     renewalDate: '',
+  //   });
+  // };
 
   if (!client) return <div>Loading...</div>;
 
@@ -298,10 +299,9 @@ const getLossRatioColor = (ratio: number) => {
 </div>
 
 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-black text-base">
-  {Object.entries(selectedVehicle).map(([key, value]) => {
-    if (['_id', '__v', 'clientId'].includes(key)) return null;
-
-    return (
+  {Object.entries(selectedVehicle)
+    .filter(([key]) => !['_id', '__v', 'clientId'].includes(key))
+    .map(([key, value]) => (
       <div key={key} className="border-b pb-4">
         <p className="capitalize font-semibold mb-1">
           {key.replace(/([A-Z])/g, ' $1')}:
@@ -319,11 +319,10 @@ const getLossRatioColor = (ratio: number) => {
             }
           />
         ) : (
-          <span className="text-gray-700">{value || '—'}</span>
+          <span className="text-gray-700">{String(value || '—')}</span>
         )}
       </div>
-    );
-  })}
+    ))}
 </div>
 {isEditingVehicle && (
   <div className="flex justify-end mt-6">
